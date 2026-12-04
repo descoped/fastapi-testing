@@ -40,7 +40,7 @@ jobs:
           fetch-depth: 1
 
       - name: Run Claude Code
-        uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b  # v1 (v1.0.289)
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19  # v1 (v1.0.289)
         with:
           # The model is named, not inherited: the bundled Claude Code build can
           # lag a new model id, and a model it cannot run ends the review at once.

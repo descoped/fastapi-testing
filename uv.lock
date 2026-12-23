@@ -257,7 +257,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "restructuredtext-lint", specifier = ">=2.0.2" },
     { name = "ruff", specifier = ">=0.17.6" },
-    { name = "ty", specifier = ">=0.0.109" },
+    { name = "ty", specifier = ">=1.5.0" },
 ]
 
 [[package]]

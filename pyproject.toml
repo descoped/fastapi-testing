@@ -43,7 +43,7 @@ dev = [
     "ruff>=0.17.6",
     "restructuredtext-lint>=2.0.2",
     "pygments>=2.21.0",
-    "ty>=0.0.109",
+    "ty>=1.5.0",
 ]
 
 [build-system]

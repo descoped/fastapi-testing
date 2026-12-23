@@ -16,6 +16,7 @@ Before creating a release, ensure:
 - [ ] Tests are passing on the latest commit
 - [ ] Version in `pyproject.toml` matches the intended release version
 - [ ] Documentation is up to date
+- [ ] The dry run passes: `gh workflow run release.yml`. It validates, tests, builds and checks that PyPI accepts the workflow as a trusted publisher. It publishes nothing.
 
 ### 2. Version Management
 
@@ -73,8 +74,8 @@ The GitHub Action workflow (`.github/workflows/release.yml`) automatically:
 
 3. **Builds and publishes**:
    - Builds the package with `uv build`
-   - Generates artifact attestation for supply chain security
-   - Publishes to PyPI with `uv publish`
+   - Generates a GitHub artifact attestation for supply chain security
+   - Publishes to PyPI through trusted publishing (OIDC) with `pypa/gh-action-pypi-publish`, which also signs a PEP 740 attestation for each file. PyPI shows these as the release's provenance.
 
 ### 5. Post-Release Verification
 
@@ -131,12 +132,13 @@ Expected format: v[0-9]+.[0-9]+.[0-9]+ (e.g., v1.2.3)
 
 **Solution**: Ensure the tag starts with `v` and follows semantic versioning.
 
-#### PyPI Token Issues
+#### Trusted Publishing Refused
 ```
-❌ Authentication failed
+❌ PyPI refused the trusted publishing exchange (HTTP 422):
+   invalid-publisher: valid token, but no corresponding publisher
 ```
 
-**Solution**: Verify the `PYPI_API_TOKEN` secret is correctly configured in the repository settings.
+**Solution**: On PyPI, under the project's *Publishing* settings, add a GitHub trusted publisher with owner `descoped`, repository `fastapi-testing`, workflow `release.yml` and environment `pypi`. Then run the dry run again, or re-run the failed publish job. The workflow reads no PyPI token.
 
 ### Manual Release Recovery
 
@@ -158,8 +160,9 @@ For critical bug fixes:
 
 ## Security Considerations
 
-- **API Token**: Uses project-scoped PyPI API token stored in GitHub Secrets
-- **Attestations**: Workflow generates artifact attestations for supply chain security  
+- **Trusted Publishing**: The workflow has no PyPI secret. PyPI issues a short-lived upload token to this repository, workflow (`release.yml`) and environment (`pypi`) through OIDC
+- **Provenance**: Each uploaded file carries a PEP 740 attestation, shown on PyPI under the release's *Security* tab
+- **Attestations**: Workflow also generates GitHub artifact attestations for supply chain security  
 - **Environment Protection**: Release job uses `pypi` environment for additional security
 - **Permissions**: Workflow uses minimal required permissions with OIDC token
 

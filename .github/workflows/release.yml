@@ -4,7 +4,8 @@ on:
   release:
     types: [published]
   # A dry run: validates, tests, builds and checks that PyPI accepts this workflow as a
-  # trusted publisher. It publishes nothing.
+  # trusted publisher. It publishes nothing. Run it on master: the pypi environment accepts
+  # only master and v* tags.
   workflow_dispatch:
 
 env:
@@ -134,6 +135,8 @@ jobs:
 
     - name: Check PyPI trusted publishing (dry run)
       if: github.event_name != 'release'
+      # bash with pipefail: a failed OIDC request stops here, not at PyPI with an empty token
+      shell: bash
       run: |
         # Exchanges this job's OIDC token for a PyPI upload token, as the publish step does,
         # and throws it away. PyPI refuses the exchange unless this repository, workflow

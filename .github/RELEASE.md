@@ -16,7 +16,7 @@ Before creating a release, ensure:
 - [ ] Tests are passing on the latest commit
 - [ ] Version in `pyproject.toml` matches the intended release version
 - [ ] Documentation is up to date
-- [ ] The dry run passes: `gh workflow run release.yml`. It validates, tests, builds and checks that PyPI accepts the workflow as a trusted publisher. It publishes nothing.
+- [ ] The dry run passes: `gh workflow run release.yml --ref master`. It validates, tests, builds and checks that PyPI accepts the workflow as a trusted publisher. It publishes nothing.
 
 ### 2. Version Management
 
@@ -163,7 +163,7 @@ For critical bug fixes:
 - **Trusted Publishing**: The workflow has no PyPI secret. PyPI issues a short-lived upload token to this repository, workflow (`release.yml`) and environment (`pypi`) through OIDC
 - **Provenance**: Each uploaded file carries a PEP 740 attestation, shown on PyPI under the release's *Security* tab
 - **Attestations**: Workflow also generates GitHub artifact attestations for supply chain security  
-- **Environment Protection**: Release job uses `pypi` environment for additional security
+- **Environment Protection**: The release job uses the `pypi` environment, which accepts only the `master` branch and `v*` tags. A trusted publisher is bound to the workflow file and the environment, not to a branch, so this rule is what keeps a workflow edited on another branch from getting an upload token
 - **Permissions**: Workflow uses minimal required permissions with OIDC token
 
 ## Monitoring

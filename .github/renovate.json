@@ -73,6 +73,11 @@
       ],
       "groupName": "github-actions",
       "automerge": true
+    },
+    {
+      "description": "Renovate merges only an up-to-date branch, so the updates of GitHub Actions follow the default branch. Other branches are rebased only on a conflict: each rebase starts CI again",
+      "matchManagers": ["github-actions"],
+      "rebaseWhen": "behind-base-branch"
     }
   ],
   "pep621": {
@@ -81,7 +86,7 @@
   "rangeStrategy": "auto",
   "prHourlyLimit": 2,
   "prConcurrentLimit": 5,
-  "rebaseWhen": "behind-base-branch",
+  "rebaseWhen": "conflicted",
   "semanticCommits": "enabled",
   "commitMessagePrefix": "chore(deps):",
   "commitMessageAction": "update",
